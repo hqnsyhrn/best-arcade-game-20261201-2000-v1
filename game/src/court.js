@@ -22,10 +22,18 @@ function floorTexture() {
   ctx.beginPath(); ctx.arc(512, 280, 78, 0, Math.PI * 2); ctx.fill();
   // Midcourt wordmark.
   ctx.fillStyle = '#ffd54f';
-  ctx.font = '900 54px Arial'; ctx.textAlign = 'center';
-  ctx.fillText('COURT CLASH', 512, 268);
-  ctx.font = '900 22px Arial'; ctx.fillStyle = '#ffffff';
-  ctx.fillText('STREETBALL  •  SUNSET PARK', 512, 302);
+  // Wordmark sits right of centre so it stays inside the staged frames
+  // (the camera looks down-court; the left frame edge at the paint is
+  // around world x +4). Dark outline keeps the yellow readable on the
+  // orange key paint it now crosses.
+  ctx.textAlign = 'center';
+  ctx.font = '900 40px Arial';
+  ctx.strokeStyle = '#0d1b3d'; ctx.lineWidth = 7; ctx.lineJoin = 'round';
+  ctx.strokeText('COURT CLASH', 820, 268);
+  ctx.fillStyle = '#ffd54f'; ctx.fillText('COURT CLASH', 820, 268);
+  ctx.font = '900 19px Arial';
+  ctx.strokeText('STREETBALL  •  SUNSET PARK', 820, 298);
+  ctx.fillStyle = '#ffffff'; ctx.fillText('STREETBALL  •  SUNSET PARK', 820, 298);
   // White court lines.
   ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.lineCap = 'round';
   ctx.strokeRect(24, 24, 976, 512);
@@ -129,7 +137,7 @@ export function buildCourt(scene) {
   const stripMat = new THREE.MeshStandardMaterial({ color: 0x8d7d68, roughness: 1 });
   for (let x = -40; x <= 40; x += 5) {
     const s = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.02, 56), stripMat);
-    s.position.set(x, 0.0, 0); root.add(s);
+    s.position.set(x, -0.015, 0); root.add(s);
   }
 
   // --- Hoops ---

@@ -11,12 +11,12 @@ import { makeLabelSprite } from './util.js';
 
 // Tripo models are normalised to 1.0 tall; the procedural cast was ~2.1.
 const MODEL_SCALE = 2.1;
-const LABEL_Y = 2.55;
+const LABEL_Y = 2.8;
 
 // The retarget clips carry root motion (the character travels forward as it
 // runs / jumps). Keep only the vertical bounce so the figure stays glued to
 // its game position; the game moves the group, the clip only poses it.
-function cleanClip(clip) {
+function cleanClip(clip, zeroY = false) {
   const out = clip.clone();
   for (const track of out.tracks) {
     const dot = track.name.indexOf('.');
@@ -25,7 +25,7 @@ function cleanClip(clip) {
     const type = track.name.slice(dot + 1);
     if (type === 'position' && (node === 'BoneRoot' || node === 'Hip')) {
       const v = track.values;
-      for (let i = 0; i < v.length; i += 3) { v[i] = 0; v[i + 2] = 0; }
+      for (let i = 0; i < v.length; i += 3) { v[i] = 0; v[i + 2] = 0; if (zeroY) v[i + 1] = 0; }
     }
   }
   return out;
@@ -100,10 +100,12 @@ function heroPose(mode, phase, extra, play, clips) {
   else play('idle', cycleTime(phase, clips.idle.duration, 0.2));
 }
 
-// Defender pose map. Guard is a low athletic crouch that breathes with the
-// shuffle phase; idle is the relaxed stand.
+// Defender pose map. Guard is an upright contest stance (arms up, knees
+// bent, feet planted): a frame of the jump clip with ALL root motion
+// stripped, so the defender reads as threatening, not sitting. The old
+// deep-crouch frame read as sitting on the floor in stills.
 function defPose(mode, phase, extra, play, clips) {
-  if (mode === 'guard') play('crouch', (0.06 + 0.04 * Math.sin(phase)) * clips.crouch.duration);
+  if (mode === 'guard') play('jump', (0.22 + 0.03 * Math.sin(phase)) * clips.jump.duration);
   else play('idle', cycleTime(phase, clips.idle.duration, 0.2));
 }
 
@@ -137,7 +139,7 @@ export async function loadTripoPlayers() {
     const g = i === 0 ? defGltf : await loader.loadAsync('./assets/defender-rigged.glb');
     defenders.push(makeTripoPlayer({
       model: g.scene,
-      clips: { crouch: crouchClip, idle: defIdleClip },
+      clips: { crouch: crouchClip, idle: defIdleClip, jump: cleanClip(jumpClip, true) },
       name: names[i],
       pose: defPose,
     }));

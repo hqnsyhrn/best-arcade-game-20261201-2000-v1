@@ -398,9 +398,11 @@ export class Game {
         const contest = clamp(1 - dd / 4, 0, 1);
         d.label.draw(d.name, `${dd.toFixed(1)}m`, contest, contest > 0.6 ? '#ff5252' : '#ffb300');
       });
-      this.hud.set('stats', `${this.baskets} BUCKETS • BEST COMBO x${this.bestCombo}${this.hotStreak ? ' • HOT BALL x2' : ''}`);
+      const pressure = this.quarter === 1 ? 'PRESSURE LOW' : this.quarter === 2 ? 'PRESSURE RISING' : 'FULL PRESS';
+      const defSpd = (5.2 + (this.quarter - 1) * 0.45).toFixed(1);
+      this.hud.set('stats', `${this.baskets} BUCKETS • BEST COMBO x${this.bestCombo}${this.hotStreak ? ' • HOT BALL x2' : ''} • DEF SPD ${defSpd}`);
       const defNames = this.defenders.slice(0, nDef).map((d) => d.name).join(' • ');
-      this.hud.set('matchup', `${defNames} — ${nDef} ON COURT${this.quarter >= 3 ? ' • FULL PRESS' : ''}`);
+      this.hud.set('matchup', `${defNames} — ${nDef} ON COURT • ${pressure}`);
     }
 
     if (this.camShake > 0) this.camShake = Math.max(0, this.camShake - dt);
@@ -410,10 +412,10 @@ export class Game {
 
   updateCamera(dt, attract) {
     const hp = this.hero.group.position;
-    const cx = clamp(hp.x - 5.6, -9, 4);
-    const target = new THREE.Vector3(cx, 5.9, 8.2);
-    const look = new THREE.Vector3(clamp(hp.x + 3.2, -6, 10), 1.2, -0.5);
-    if (attract) { target.set(-7, 6.6, 9.6); look.set(2, 1.0, 0); }
+    const cx = clamp(hp.x - 4.4, -9, 4);
+    const target = new THREE.Vector3(cx, 4.9, 6.8);
+    const look = new THREE.Vector3(clamp(hp.x + 2.8, -6, 10), 1.1, -0.4);
+    if (attract) { target.set(-6, 5.4, 8.2); look.set(2, 1.0, 0); }
     this.camera.position.lerp(target, Math.min(1, dt * 3.2));
     if (this.camShake > 0) {
       this.camera.position.x += (Math.random() - 0.5) * this.camShake * 0.25;
@@ -436,7 +438,8 @@ export class Game {
       this.hud.set('score', s); this.hud.set('quarter', q); this.hud.set('clock', c);
       this.hud.set('combo', combo); this.hud.set('lives', lives);
       this.hud.set('quarterTime', this.fmtTime(qt));
-      this.hud.set('stats', `${this.baskets} BUCKETS • BEST COMBO x${this.bestCombo}`);
+      const defSpd = (5.2 + (q - 1) * 0.45).toFixed(1);
+      this.hud.set('stats', `${this.baskets} BUCKETS • BEST COMBO x${this.bestCombo} • DEF SPD ${defSpd}`);
       this.court.drawScoreboard(s, q, c, this.best);
     };
     const placeDef = (i, x, z, pose) => {
@@ -453,21 +456,21 @@ export class Game {
     this.court.setScoreboardVisible(name !== 'end');
     if (name === 'cover') {
       setScore(24, 2, 18, 3, 3, 42, 10);
-      this.hud.set('matchup', 'BRUNO • MACK — 2 ON COURT');
+      this.hud.set('matchup', 'BRUNO • MACK — 2 ON COURT • PRESSURE RISING');
       hp.set(8.2, 0.85, 1.2); this.hero.group.rotation.y = Math.PI / 2;
       this.hero.setPose('shoot', 0, { k: 1 });
       this.hero.label.draw('RICO #23', 'YOU • SHOOTING', 1, '#43a047');
       this.ball.mode = 'shot';
       this.ball.pos.set(10.6, 3.6, 0.6); this.ball.sync();
-      placeDef(0, 10.5, -1.3, 'guard'); placeDef(1, 5.2, -3.4, 'guard');
+      placeDef(0, 7.2, -0.5, 'guard'); placeDef(1, 5.2, -3.4, 'guard');
       this.defenders[2].group.visible = false; this.defenders[2].label.sprite.visible = false;
       this.spawnPickup(); this.pickup.group.position.set(-2.5, 1.0, 3.2);
-      this.camera.position.set(2.8, 5.6, 8.6);
+      this.camera.position.set(3.8, 4.9, 6.8);
       this.camera.lookAt(9.8, 1.9, 0.4);
       this.hud.set('banner', 'QUARTER 2 — RICO IS HEATING UP');
     } else if (name === 'play') {
       setScore(12, 1, 21, 1, 3, 58, 5);
-      this.hud.set('matchup', 'BRUNO • MACK — 2 ON COURT');
+      this.hud.set('matchup', 'BRUNO • MACK — 2 ON COURT • PRESSURE LOW');
       hp.set(2.0, 0, 2.0); this.hero.group.rotation.y = Math.PI / 2;
       this.hero.setPose('dribble', 2.1);
       this.hero.label.draw('RICO #23', 'YOU • BALL', 1, '#43a047');
@@ -475,8 +478,8 @@ export class Game {
       this.ball.pos.set(2.55, 0.6, 2.0); this.ball.sync();
       placeDef(0, 4.4, 3.4, 'guard'); placeDef(1, 6.4, -2.6, 'guard');
       this.defenders[2].group.visible = false; this.defenders[2].label.sprite.visible = false;
-      this.spawnPickup(); this.pickup.group.position.set(-2.0, 1.0, -3.8);
-      this.camera.position.set(-3.6, 5.8, 8.8);
+      this.spawnPickup(); this.pickup.group.position.set(-0.5, 1.0, -3.0);
+      this.camera.position.set(-2.4, 4.9, 6.8);
       this.camera.lookAt(4.2, 1.3, 0.3);
       this.hud.set('banner', 'BEAT BRUNO — SPACE TO SHOOT');
     } else if (name === 'action') {
@@ -488,7 +491,7 @@ export class Game {
       this.ball.mode = 'shot';
       this.ball.pos.set(12.1, 3.1, -0.3); this.ball.sync();
       placeDef(0, 12.3, 0.8, 'guard'); placeDef(1, 8.2, -4.0, 'guard'); placeDef(2, 5.6, -3.6, 'guard');
-      this.camera.position.set(5.0, 5.4, 8.4);
+      this.camera.position.set(6.0, 4.9, 6.8);
       this.camera.lookAt(11.2, 2.0, -0.6);
       this.hud.set('banner', 'SHOT CLOCK 9 — TAKE IT!');
       this.hud.toast('AND-ONE!', 'Foul on the shot — bonus point');
@@ -500,7 +503,7 @@ export class Game {
       this.hud.set('score', 47); this.hud.set('lives', 0); this.hud.set('quarter', 3);
       this.hud.set('clock', 0); this.hud.set('quarterTime', '0:00'); this.hud.set('combo', 0);
       this.hud.set('best', this.best);
-      this.hud.set('stats', '19 BUCKETS • BEST COMBO x5');
+      this.hud.set('stats', '19 BUCKETS • BEST COMBO x5 • DEF SPD 6.1');
       this.hud.set('matchup', 'BRUNO • MACK • VIC — GAME OVER');
       this.court.drawScoreboard(47, 3, 0, this.best);
       hp.set(-2, 0, 0); this.hero.setPose('idle', 1);
