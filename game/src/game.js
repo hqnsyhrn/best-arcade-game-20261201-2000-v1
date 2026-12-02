@@ -478,7 +478,7 @@ export class Game {
       this.hero.label.draw('RICO #23', 'YOU • AND-ONE!', 1, '#43a047');
       this.ball.mode = 'shot';
       this.ball.pos.set(12.1, 3.1, -0.3); this.ball.sync();
-      placeDef(0, 12.3, 0.8, 'guard'); placeDef(1, 8.6, 2.4, 'guard'); placeDef(2, 5.6, -3.6, 'guard');
+      placeDef(0, 12.3, 0.8, 'guard'); placeDef(1, 7.2, 3.8, 'guard'); placeDef(2, 5.6, -3.6, 'guard');
       this.camera.position.set(5.0, 5.4, 8.4);
       this.camera.lookAt(11.2, 2.0, -0.6);
       this.hud.set('banner', 'SHOT CLOCK 9 — TAKE IT!');

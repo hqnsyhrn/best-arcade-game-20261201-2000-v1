@@ -46,6 +46,7 @@ export class Hud {
   showTitle(show) { this.el.title.classList.toggle('hidden', !show); }
   showOver(show, stats) {
     this.el.over.classList.toggle('hidden', !show);
+    this.el.banner.classList.toggle('hidden', show);
     if (show && stats) {
       this.el.finalScore.textContent = stats.score;
       this.el.finalStats.textContent = `${stats.baskets} baskets · Quarter ${stats.quarter} · Best combo x${stats.bestCombo}`;
