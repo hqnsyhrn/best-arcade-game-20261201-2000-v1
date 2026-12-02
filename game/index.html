@@ -25,6 +25,11 @@
   @keyframes blink { 50% { opacity: 0.35; } }
   #best-panel { top: 96px; left: 12px; font-size: 14px; padding: 4px 10px; }
   #best-panel b { color: #ffea00; }
+  #stats-line { font-size: 12px; color: #b3e5fc; letter-spacing: 1px; min-height: 15px; }
+  #matchup-panel { bottom: 12px; left: 12px; font-size: 13px; }
+  #matchup-panel .label { font-size: 11px; letter-spacing: 3px; color: #ffd54f; }
+  #venue-panel { bottom: 12px; right: 12px; font-size: 13px; text-align: right; }
+  #venue-panel .label { font-size: 11px; letter-spacing: 3px; color: #ffd54f; }
   #banner { bottom: 64px; left: 50%; transform: translateX(-50%); background: rgba(198, 40, 40, 0.88); border-color: #fff; font-size: 16px; letter-spacing: 1px; white-space: nowrap; }
   #controls { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 13px; background: rgba(12, 20, 40, 0.65); border: 2px solid rgba(255,255,255,0.5); border-radius: 10px; padding: 5px 12px; white-space: nowrap; }
   #toast { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) scale(1); font-size: 54px; color: #ffea00; text-shadow: 0 4px 0 #c62828, 0 8px 18px rgba(0,0,0,0.5); opacity: 0; transition: opacity 0.15s; white-space: nowrap; }
@@ -45,10 +50,12 @@
 <body>
 <canvas id="game" aria-label="Court Clash: streetball arcade, move with WASD, shoot with Space"></canvas>
 <div id="hud">
-  <div id="score-panel" class="panel"><div class="label">SCORE</div><div id="score">0</div><div id="combo"></div></div>
+  <div id="score-panel" class="panel"><div class="label">SCORE</div><div id="score">0</div><div id="combo"></div><div id="stats-line"></div></div>
   <div id="lives-panel" class="panel"><div class="label">LIVES</div><div id="lives">&#127936;&#127936;&#127936;</div></div>
   <div id="quarter-panel" class="panel"><div class="label" id="quarter-label">QUARTER 1</div><div id="quarter">Q1 &middot; 1:15</div><div id="clock">24</div></div>
   <div id="best-panel" class="panel">BEST <b id="best">0</b></div>
+  <div id="matchup-panel" class="panel"><div class="label">MATCHUP &mdash; DEFENCE</div><div id="matchup">BRUNO &middot; MACK &mdash; 2 ON COURT</div></div>
+  <div id="venue-panel" class="panel"><div class="label">SUNSET PARK &middot; OUTDOOR</div><div id="venue">CROWD 150 &middot; 32&deg;C &middot; DAY GAME</div></div>
   <div id="banner" class="panel">SHOOT WITH SPACE &mdash; GET OPEN, BEAT THE CLOCK</div>
   <div id="controls">WASD / ARROWS move &nbsp;&middot;&nbsp; SPACE shoot &nbsp;&middot;&nbsp; P pause &nbsp;&middot;&nbsp; M mute &nbsp;&middot;&nbsp; R restart</div>
   <div id="toast"></div>
@@ -77,7 +84,11 @@
 </div>
 <p id="status" role="status" aria-live="polite"></p>
 <script type="importmap">
-{ "imports": { "three": "./vendor/three.module.min.js" } }
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/loaders/GLTFLoader.js": "./vendor/loaders/GLTFLoader.js",
+  "three/addons/libs/meshopt_decoder.module.js": "./vendor/libs/meshopt_decoder.module.js"
+} }
 </script>
 <script type="module" src="./src/main.js"></script>
 </body>

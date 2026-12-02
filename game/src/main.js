@@ -1,6 +1,7 @@
 // COURT CLASH bootstrap: renderer, daylight, camera, loop, test hooks.
 import * as THREE from 'three';
 import { Game } from './game.js';
+import { loadTripoPlayers } from './tripo-players.js';
 
 const canvas = document.getElementById('game');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -39,7 +40,11 @@ const sunDisc = new THREE.Mesh(
 );
 sunDisc.position.set(28, 30, -45); sunDisc.lookAt(camera.position); scene.add(sunDisc);
 
-const game = new Game(scene, camera, renderer);
+// Tripo rigged cast (real 3D humans). If any asset fails to load, the
+// game falls back to the procedural cast so it always boots.
+let players = null;
+try { players = await loadTripoPlayers(); } catch { players = null; }
+const game = new Game(scene, camera, renderer, players);
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;

@@ -10,6 +10,8 @@ export class Hud {
       clock: document.getElementById('clock'),
       best: document.getElementById('best'),
       banner: document.getElementById('banner'),
+      statsLine: document.getElementById('stats-line'),
+      matchup: document.getElementById('matchup'),
       toast: document.getElementById('toast'),
       title: document.getElementById('title-screen'),
       over: document.getElementById('gameover-screen'),
@@ -36,6 +38,8 @@ export class Hud {
     }
     if (key === 'best') this.el.best.textContent = value;
     if (key === 'banner') this.el.banner.textContent = value;
+    if (key === 'stats') this.el.statsLine.textContent = value;
+    if (key === 'matchup') this.el.matchup.textContent = value;
   }
   toast(main, sub = '') {
     this.el.toast.innerHTML = sub ? `${main}<small>${sub}</small>` : main;
